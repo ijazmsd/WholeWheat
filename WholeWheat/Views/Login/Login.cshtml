@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>POS Login</title>
+    <title>PMS Login</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- normalize & reset style -->
     <link href="~/css/normalize.min.css" rel="stylesheet" />
@@ -14,7 +14,8 @@
     <link href="~/css/Style-Light.css" rel="stylesheet" />
     <style media="screen">
         body {
-            background: url(com/demos/zarpos/assets/img/login.jpg) no-repeat center center fixed;
+            background: url(com/demos/zarpos/assets/img/Midnightlogin.jpg) no-repeat center center fixed;
+            background-image: url('../../img/Midnight Blue Yellow Sun Travel Logo.jpg');
             -webkit-background-size: cover;
             -moz-background-size: cover;
             -o-background-size: cover;
@@ -26,7 +27,7 @@
     <div class="modal fade in" id="login-modal" tabindex="-1" role="dialog" style="display: block; padding-left: 17px;">
         <div class="modal-dialog">
             <div class="loginmodal-container">
-                <img src="~/img/logo.jpg" alt="logo" style="max-height: 45px; max-width: 200px; margin: 0 auto"/>
+                <img src="~/img/Midnightlogin.jpg" alt="logo" style="max-height: 45px; max-width: 200px; margin: 0 auto"/>
                 <h1>Login to Your Account</h1><br>
 
                 @using (Html.BeginForm(null, null, FormMethod.Post, new { @class = "login", id = "adminLoginForm", enctype = "multipart/form-data" }))
@@ -38,9 +39,9 @@
                     @Html.PasswordFor(x => x.UserPassword, new { @placeholder = "Password", @Required = "Required" })
                     <input class="login loginmodal-submit" value="Login" type="submit" />
                 }
-                <div class="login-help">
-                    © 2019 Sadeed Ullah Khan
-                </div>
+                @*<div class="login-help">
+                    © 2019 P
+                </div>*@
             </div>
         </div>
     </div>

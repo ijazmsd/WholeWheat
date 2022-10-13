@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataTables\SaleDetailDataTable.cs" />
+    <Compile Include="Helper\ActionType.cs" />
     <Compile Include="Models\AdminUser.cs" />
     <Compile Include="Models\Common.cs" />
     <Compile Include="Models\DropDowns.cs" />
@@ -53,9 +54,11 @@
     <Compile Include="Models\ManageExpenseHead.cs" />
     <Compile Include="Models\ManageExpenseName.cs" />
     <Compile Include="Models\ManageMenu.cs" />
+    <Compile Include="Models\ManagePurchaseproduct.cs" />
     <Compile Include="Models\ManageSale.cs" />
     <Compile Include="Models\ManageSaleDetail.cs" />
     <Compile Include="Models\ManageSubMenu.cs" />
+    <Compile Include="Models\ManageSupplier.cs" />
     <Compile Include="Models\MonthlyGraph.cs" />
     <Compile Include="Models\PieChart.cs" />
     <Compile Include="Models\Reports.cs" />
@@ -69,9 +72,11 @@
     <Compile Include="Repository\ExpenseRepository.cs" />
     <Compile Include="Repository\MenuRepository.cs" />
     <Compile Include="Repository\POSRepository.cs" />
+    <Compile Include="Repository\PurchaseRepository.cs" />
     <Compile Include="Repository\ReportRepository.cs" />
     <Compile Include="Repository\SalesRepository.cs" />
     <Compile Include="Repository\SubMenuRepository.cs" />
+    <Compile Include="Repository\SupplierRepository.cs" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

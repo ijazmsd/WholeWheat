@@ -16,23 +16,24 @@ namespace WholeWheatRepository.Repository
         {
             _connString = Connection.LiveConnectionString();
         }
-        public static Common InsertUpdateCustomer(int DeliveryBoyID, string DeliveryBoyName, string Phone, string Email,string Cnic ,string Description, string Address, int StatusID)
+        public static Common InsertUpdateSupplier(int SupplierId, string Name, string Phone, string Email,string Cnic ,string Description, string Address, int StatusID, int Suppliertype)
         {
             Common obj = null;
             try
             {
                 using (var conn = new SqlConnection(_connString))
                 {
-                    SqlCommand cmd = new SqlCommand("proc_deliveryboy_insertupdate", conn);
+                    SqlCommand cmd = new SqlCommand("sp_insertupdateSupplier", conn);
                     cmd.CommandType = CommandType.StoredProcedure;
-                    cmd.Parameters.AddWithValue("@pdeliveryboy_id", DeliveryBoyID);
-                    cmd.Parameters.AddWithValue("@pdeliveryboy_name", DeliveryBoyName);
-                    cmd.Parameters.AddWithValue("@pdeliveryboy_phone", Phone);
-                    cmd.Parameters.AddWithValue("@pdeliveryboy_email", Email);
-                    cmd.Parameters.AddWithValue("@pdeliveryboy_cnic", Cnic);
-                    cmd.Parameters.AddWithValue("@pdeliveryboy_description", Description);
-                    cmd.Parameters.AddWithValue("@pdeliveryboy_address", Address);
-                    cmd.Parameters.AddWithValue("@status_id", StatusID);
+                    cmd.Parameters.AddWithValue("@pSupplierId", SupplierId);
+                    cmd.Parameters.AddWithValue("@pName", Name);
+                    cmd.Parameters.AddWithValue("@pPhone", Phone);
+                    cmd.Parameters.AddWithValue("@PEmail", Email);
+                    cmd.Parameters.AddWithValue("@pcnic", Cnic);
+                    cmd.Parameters.AddWithValue("@pDescription", Description);
+                    cmd.Parameters.AddWithValue("@pAddress", Address); 
+                    cmd.Parameters.AddWithValue("@pStatusid", StatusID);
+                    cmd.Parameters.AddWithValue("@pSuppliertype", Suppliertype);
                     SqlParameter pkid = new SqlParameter("@pFlag", SqlDbType.Int, 100) { Direction = ParameterDirection.Output };
                     SqlParameter pDesc = new SqlParameter("@pFlag_Desc", SqlDbType.VarChar, 100) { Direction = ParameterDirection.Output };
                     cmd.Parameters.Add(pkid);

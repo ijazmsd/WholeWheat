@@ -33,7 +33,7 @@ namespace WholeWheat.Controllers
             }
             try
             {
-                var s = SubMenuRepository.InsertUpdateSubMenu(obj.SubMenuID, obj.SubMenuName, obj.MenuID, obj.Code,Convert.ToDouble(obj.Price), obj.FileName, obj.Color, obj.Description, obj.StatusID).ToJson();
+                var s = SubMenuRepository.InsertUpdateSubMenu(obj.SubMenuID, obj.SubMenuName, obj.MenuID, obj.Code,Convert.ToDouble(obj.Price), obj.FileName, obj.Color, obj.Description, obj.StatusID,obj.Quantity,obj.Discount).ToJson();
                 return Json(new { Success = success, ErrorMessage = errorMessage, Response = s }, JsonRequestBehavior.DenyGet);
             }
             catch (Exception e)

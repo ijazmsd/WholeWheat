@@ -198,7 +198,7 @@ $(document).on('click', '.add_to_cart', function (event) {
     });
     if (RowExist === 1) {
         txtSaleDetailQuantity.val(parseInt(txtSaleDetailQuantity.val()) + 1);
-        NetTotal = parseInt($(CurrentRow).attr('data-Price')) * $(CurrentRow).find('.SaleDetailQuantity').val();
+        NetTotal = parseFloat($(CurrentRow).attr('data-Price')) * $(CurrentRow).find('.SaleDetailQuantity').val();
         $(CurrentRow).find('.NetTotal').text(NetTotal);
         $(txtSaleDetailQuantity).trigger("change");
         $(CurrentRow).closest('tr').removeClass('bg-info');
@@ -227,7 +227,7 @@ $(document).on("click", ".incbutton", function () {
     var newVal = parseFloat(oldValue) + 1;
     $button.parent().parent().find("input").val(newVal);
     row = $(this).parents("tr");
-    var NetTotal = parseInt(row.attr('data-Price')) * row.find('.SaleDetailQuantity').val();
+    var NetTotal = parseFloat(row.attr('data-Price')) * row.find('.SaleDetailQuantity').val();
     row.find('.NetTotal').text(NetTotal);
     CalculateTotal();
     var items = parseInt($('#ItemsNum span').text());
@@ -246,7 +246,7 @@ $(document).on("click", ".decbutton", function () {
     }
     else { newVal = 1; } $button.parent().parent().find("input").val(newVal);
     row = $(this).parents("tr");
-    var NetTotal = parseInt(row.attr('data-Price')) * row.find('.SaleDetailQuantity').val();
+    var NetTotal = parseFloat(row.attr('data-Price')) * row.find('.SaleDetailQuantity').val();
     row.find('.NetTotal').text(NetTotal);
     CalculateTotal();
     var items = parseInt($('#ItemsNum span').text());
@@ -328,19 +328,22 @@ function total_change() {
         $('#DeliveryValue').text('Rs');
         tot = tot - parseFloat($('.Remise').val() ? $('.Remise').val() : 0);
         tot = tot + $('.Delivery').val();
-    } else if (($('.TAX').val().indexOf('%') != -1) && ($('.Remise').val().indexOf('%') == -1)) {
+    }
+    else if (($('.TAX').val().indexOf('%') != -1) && ($('.Remise').val().indexOf('%') == -1)) {
         tot = parseFloat($('#Subtot').text()) + percentage($('#Subtot').text(), $('.TAX').val());
         $('#taxValue').text(percentage($('#Subtot').text(), $('.TAX').val()).toFixed(3) + ' Rs');
         $('#RemiseValue').text('Rs');
         $('#DeliveryValue').text('Rs');
         tot = tot - parseFloat($('.Remise').val() ? $('.Remise').val() : 0);
-    } else if (($('.TAX').val().indexOf('%') != -1) && ($('.Remise').val().indexOf('%') != -1)) {
+    }
+    else if (($('.TAX').val().indexOf('%') != -1) && ($('.Remise').val().indexOf('%') != -1)) {
         tot = parseFloat($('#Subtot').text()) + percentage($('#Subtot').text(), $('.TAX').val());
         $('#taxValue').text(percentage($('#Subtot').text(), $('.TAX').val()).toFixed(3) + ' Rs');
         tot = tot - percentage($('#Subtot').text(), $('.Remise').val());
         $('#RemiseValue').text(percentage($('#Subtot').text(), $('.Remise').val()).toFixed(3) + ' Rs');
-    } else if (($('.TAX').val().indexOf('%') == -1) && ($('.Remise').val().indexOf('%') != -1)) {
-        tot = parseFloat($('#Subtot').text()) + parseFloat($('.TAX').val() ? $('.TAX').val() : 0);
+    }
+    else if (($('.TAX').val().indexOf('%') == -1) && ($('.Remise').val().indexOf('%') != -1)) {
+        tot = parseFloat($('#Subtot').text()) + parseFloat($('.TAX').val() ? $('.TAX').val() : 1);
         tot = tot - percentage($('#Subtot').text(), $('.Remise').val());
         $('#taxValue').text('Rs');
         $('#RemiseValue').text(percentage($('#Subtot').text(), $('.Remise').val()).toFixed(3) + ' Rs');
@@ -517,7 +520,7 @@ function AddSalePayment() {
     var Paid = $('#Paid').val();
     var PaidMethodID = $('#paymentMethod').val();
     var Change = $('#ReturnChange span').text();
-    var SaleStatusID = 2;
+    var SaleStatusID = 3;
     var SaleType = $('#ddlsaletype :selected').text();
     var currentdate = new Date();
     var TakeAwayCustomerName = $('#txtCustomerName').val();
@@ -875,9 +878,10 @@ function PrintTicket() {
     $('.modal-body').removeAttr('id');
     window.print();
     $('.modal-body').attr('id', 'modal-body');
-    Clear();
-    ClearPrint();
-    ClearKitchenPrint();
+    //code update the below line is commint 
+    //Clear();
+    //ClearPrint();
+    //ClearKitchenPrint();
 }
 
 function PrintBill() {

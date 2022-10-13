@@ -23,5 +23,7 @@ namespace WholeWheatRepository.Models
         public string Description { get; set; }
         public string Status { get; set; }
         public int StatusID { get; set; }
+        public decimal Quantity { get; set; }
+        public decimal Discount { get; set; }
     }
 }

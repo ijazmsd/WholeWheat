@@ -8,7 +8,7 @@
     <div id="SubMenuDetail_PartialView"></div>
     <!-- Button trigger modal -->
     <button type="button" class="btn btn-add btn-lg" data-toggle="modal" data-target="#AddSubMenu">
-        Add Sub Menu
+        Add Sub product Categories
     </button>
 </div>
 <!-- /.container -->
@@ -19,25 +19,34 @@
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title" id="myModalLabel">Add Sub Menu</h4>
+                <h4 class="modal-title" id="myModalLabel">Add Sub Product Item</h4>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label>Sub Menu Name</label>
+                    <label>Sub Item Name</label>
                     <input type="text" class="form-control" id="txtsubmenuname" placeholder="Sub Menu Name" required>
                 </div>
                 <div class="form-group">
-                    <label>Select Menu</label>
-                    @Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "MenuID", "MenuName"), "Select Menu", new { @class = "form-control" })
+                    <label>Select Product</label>
+                    @Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "MenuID", "MenuName"), "Select Product", new { @class = "form-control" })
                 </div>
                 <div class="form-group">
-                    <label>Sub Menu Code</label>
+                    <label>Sub Item Code</label>
                     <input type="text" class="form-control" id="txtsubmenucode" placeholder="Sub Menu Code" required>
+                </div>
+                <div class="form-group">
+                    <label>Discount</label>
+                    <input type="text" value="0"  class="form-control" id="txtdiscout" placeholder="Enter Discount" required>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" class="form-control" id="txtQuantity" placeholder="Enter Quantity" required>
                 </div>
                 <div class="form-group">
                     <label>Price</label>
                     <input type="number" class="form-control" id="txtprice" placeholder="Enter Price" required>
                 </div>
+
                 <div class="form-group">
                     <label>Upload Image</label>
                     <input type="file" class="form-control file" id="file">
@@ -69,7 +78,7 @@
                 </div>
                 <div class="form-group">
                     <label>Description</label>
-                    <textarea id="txtdescription"  name="description" class="form-control" ></textarea>
+                    <textarea id="txtdescription" name="description" class="form-control"></textarea>
                 </div>
                 <div class="form-group">
                     <label>Select Status</label>

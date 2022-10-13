@@ -8,6 +8,8 @@ function InsertUpdateSubMenu() {
     var submenuname = $('#txtsubmenuname').val();
     var menuid = $('#ddlmenu').val();
     var code = $('#txtsubmenucode').val();
+    var discount = $('#txtdiscout').val();
+    var quantity = $('#txtQuantity').val();
     var price = $('#txtprice').val();
     var file = $("#file").get(0).files;
     var filename = $('input[type=file]').val().replace(/C:\\fakepath\\/i, '');
@@ -52,6 +54,8 @@ function InsertUpdateSubMenu() {
         data.append("Color", color);
         data.append("Description", description);
         data.append("StatusID", status);
+        data.append("Quantity", quantity);
+        data.append("Discount", discount);
         $.ajax({
             url: "/ManageSubMenu/AddSubMenu",
             data: JSON.stringify({
@@ -124,5 +128,40 @@ function ClearFeilds() {
     $('#ddlmenu').val(null);
     $('#txtsubmenucode').val(null);
     $('#txtprice').val(null);
+    $('#txtdiscout').val(null);
+    $('#txtQuantity').val(null);
     $('input:radio[name=color]').each(function () { $(this).prop('checked', false); });
+}
+function total_Discount() {
+    var tot;
+    if (($('.TAX').val().indexOf('%') == -1) && ($('.Remise').val().indexOf('%') == -1)) {
+        tot = parseFloat($('#Subtot').text().replace(/ /g, '')) + parseFloat($('.TAX').val() ? $('.TAX').val() : 0);
+        $('#taxValue').text('Rs');
+        $('#RemiseValue').text('Rs');
+        $('#DeliveryValue').text('Rs');
+        tot = tot - parseFloat($('.Remise').val() ? $('.Remise').val() : 0);
+        tot = tot + $('.Delivery').val();
+    }
+    else if (($('.TAX').val().indexOf('%') != -1) && ($('.Remise').val().indexOf('%') == -1)) {
+        tot = parseFloat($('#Subtot').text()) + percentage($('#Subtot').text(), $('.TAX').val());
+        $('#taxValue').text(percentage($('#Subtot').text(), $('.TAX').val()).toFixed(3) + ' Rs');
+        $('#RemiseValue').text('Rs');
+        $('#DeliveryValue').text('Rs');
+        tot = tot - parseFloat($('.Remise').val() ? $('.Remise').val() : 0);
+    }
+    else if (($('.TAX').val().indexOf('%') != -1) && ($('.Remise').val().indexOf('%') != -1)) {
+        tot = parseFloat($('#Subtot').text()) + percentage($('#Subtot').text(), $('.TAX').val());
+        $('#taxValue').text(percentage($('#Subtot').text(), $('.TAX').val()).toFixed(3) + ' Rs');
+        tot = tot - percentage($('#Subtot').text(), $('.Remise').val());
+        $('#RemiseValue').text(percentage($('#Subtot').text(), $('.Remise').val()).toFixed(3) + ' Rs');
+    }
+    else if (($('.TAX').val().indexOf('%') == -1) && ($('.Remise').val().indexOf('%') != -1)) {
+        tot = parseFloat($('#Subtot').text()) + parseFloat($('.TAX').val() ? $('.TAX').val() : 0);
+        tot = tot - percentage($('#Subtot').text(), $('.Remise').val());
+        $('#taxValue').text('Rs');
+        $('#RemiseValue').text(percentage($('#Subtot').text(), $('.Remise').val()).toFixed(3) + ' Rs');
+    }
+    tot = tot + parseFloat($('.Delivery').val());
+    $('#total').text(tot.toFixed(3));
+    $('#TotalModal').text('Total ' + tot.toFixed(3) + ' Rs');
 }

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Whole Wheat Hut</title>
+    <title>PMS</title>
     @Styles.Render("~/All/css")
     <script src="~/js/jquery-2.2.2.min.js"></script>
     <script src="~/js/select2.min.js"></script>
@@ -21,19 +21,20 @@
                     <span class="icon-bar"></span>
                 </button>
                 <a class="navbar-brand" href="#">
-                    <img src="/logo.jpg" alt="logo" style='max-height: 45px; max-width: 200px'>
+                    <img src="~/img/DasboardImagepage.png" alt="logo" style='max-height: 45px; max-width: 200px'>
                 </a>
             </div>
             <!-- Brand and toggle get grouped for better mobile display -->
             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                 <ul class="nav navbar-nav">
                     <li class="flat-box"><a href="@Url.Action("Index", "POS")"><i class="fa fa-credit-card"></i> POS</a></li>
-                    <li class="flat-box"><a href="@Url.Action("Index", "ManageSubMenu")"><i class="fa fa-archive"></i> Sub Menu</a></li>
+                    <li class="flat-box"><a href="@Url.Action("Index", "ManageSubMenu")"><i class="fa fa-archive"></i> Product Menu</a></li>
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle flat-box" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="fa fa-users"></i> People <span class="caret"></span></a>
                         <ul class="dropdown-menu">
+                          
                             <li class="flat-box"><a href="@Url.Action("Index", "ManageCustomer")"><i class="fa fa-user"></i> Customers</a></li>
-                            <li class="flat-box"><a href="@Url.Action("Index", "ManageDeliveryBoy")"><i class="fa fa-truck"></i> DeliveryBoy</a></li>
+                            <li class="flat-box"><a href="@Url.Action("Index", "ManageSupplier")"><i class="fa fa-truck"></i> Supplier</a></li>
                         </ul>
                     </li>
                     <li class="flat-box"><a href="@Url.Action("Index", "Sales")"><i class="fa fa-ticket"></i> Sales</a></li>
@@ -41,9 +42,17 @@
                     <li class="dropdown">
                         <a href="#" class="dropdown-toggle flat-box" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="fa fa-bookmark"></i> Categories <span class="caret"></span></a>
                         <ul class="dropdown-menu">
-                            <li class="flat-box"><a href="@Url.Action("Index", "ManageMenu")"><i class="fa fa-archive"></i> Menu</a></li>
+                            <li class="flat-box"><a href="@Url.Action("Index", "ManageMenu")"><i class="fa fa-archive"></i> Main Product Categories</a></li>
                             <li class="flat-box"><a href="@Url.Action("Index", "ManageExpenseHead")"><i class="fa fa-usd"></i> Expense Head</a></li>
                             <li class="flat-box"><a href="@Url.Action("Index", "ManageExpenseName")"><i class="fa fa-usd"></i> Expense Name</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle flat-box" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><i class="fa fa-truck"></i> Purchase <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                           
+                            <li class="flat-box"><a href="@Url.Action("Index", "Purchase")"><i class="fa fa-user"></i> Purchase</a></li>
+                            <li class="flat-box"><a href="@Url.Action("Index", "ManageSupplier")"><i class="fa fa-truck"></i>List of Purchase</a></li>
                         </ul>
                     </li>
                     <li class="flat-box"><a href="@Url.Action("Index", "Reports")"><i class="fa fa-line-chart"></i> Reports</a></li>

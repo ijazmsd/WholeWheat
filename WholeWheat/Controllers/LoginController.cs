@@ -30,8 +30,8 @@ namespace WholeWheat.Controllers
             if (ModelState.IsValid)
             {
                 string code = "WWT-3355306";
-                string encryptedPassword = PasswordHelper.EncryptPassword(model.UserPassword);
-                AdminUser user = AdminRepository.AuthenticateUser(model.UserName, encryptedPassword);
+                //string encryptedPassword = PasswordHelper.EncryptPassword(model.UserPassword);
+                AdminUser user = AdminRepository.AuthenticateUser(model.UserName, model.UserPassword);
                 if (user != null)
                     if (user != null)
                     {

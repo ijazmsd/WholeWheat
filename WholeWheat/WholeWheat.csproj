@@ -148,13 +148,17 @@
     <Content Include="CustomJS\ManageExpenseName.js" />
     <Content Include="CustomJS\ManageMenu.js" />
     <Content Include="CustomJS\ManagePOS.js" />
+    <Content Include="CustomJS\ManagePurchase.js" />
     <Content Include="CustomJS\ManageReports.js" />
     <Content Include="CustomJS\ManageSales.js" />
     <Content Include="CustomJS\ManageSubMenu.js" />
+    <Content Include="CustomJS\ManageSupplier.js" />
     <Content Include="fonts\fontawesome-webfont.svg" />
     <Content Include="Global.asax" />
     <Content Include="Image\MenuImages\malaiboti.jpg" />
     <Content Include="img\logo.jpg" />
+    <Content Include="img\DasboardImagepage.png" />
+    <Content Include="img\Midnightlogin.jpg" />
     <Content Include="img\Preloader.gif" />
     <Content Include="js\app.js" />
     <Content Include="js\bootstrap-datepicker.min.js" />
@@ -217,8 +221,11 @@
     <Compile Include="Controllers\ManageExpenseController.cs" />
     <Compile Include="Controllers\ManageExpenseNameController.cs" />
     <Compile Include="Controllers\ManageMenuController.cs" />
+    <Compile Include="Controllers\ManagePurchaseController.cs" />
     <Compile Include="Controllers\ManageSubMenuController.cs" />
+    <Compile Include="Controllers\ManageSupplierController.cs" />
     <Compile Include="Controllers\POSController.cs" />
+    <Compile Include="Controllers\PurchaseController.cs" />
     <Compile Include="Controllers\ReportsController.cs" />
     <Compile Include="Controllers\SalesController.cs" />
     <Compile Include="Global.asax.cs">
@@ -262,6 +269,11 @@
     <Content Include="Views\Reports\SaleTypeDetail_PartialView.cshtml" />
     <Content Include="Views\ManageExpenseName\Index.cshtml" />
     <Content Include="Views\ManageExpenseName\ExpenseNameDetail_PartialView.cshtml" />
+    <Content Include="Views\ManageSupplier\Index.cshtml" />
+    <Content Include="Views\ManagePurchase\Index.cshtml" />
+    <Content Include="Views\Purchase\Index.cshtml" />
+    <Content Include="Views\Purchase\_Purchase_Veiw_Detail.cshtml" />
+    <Content Include="Views\ManageSupplier\SupplierList.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

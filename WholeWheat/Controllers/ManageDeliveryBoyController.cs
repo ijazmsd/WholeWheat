@@ -18,11 +18,11 @@ namespace WholeWheat.Controllers
                 return View();
         }
 
-        public ActionResult AddDeliveryBoy(int DeliveryBoyID, string DeliveryBoyName, string Phone, string Email,string Cnic, string Description, string Address, int StatusID)
+        public ActionResult AddDeliveryBoy(int DeliveryBoyID, string DeliveryBoyName, string Phone, string Email,string Cnic, string Description, string Address, int StatusID, int Suppliertype)
         {
             bool success = true;
             string errorMessage = "";
-            var s = DeliveryBoyRepository.InsertUpdateCustomer(DeliveryBoyID, DeliveryBoyName, Phone, Email, Cnic, Description, Address, StatusID).ToJson();
+            var s = DeliveryBoyRepository.InsertUpdateSupplier(DeliveryBoyID, DeliveryBoyName, Phone, Email, Cnic, Description, Address, StatusID, Suppliertype).ToJson();
             return Json(new { Success = success, ErrorMessage = errorMessage, Response = s }, JsonRequestBehavior.DenyGet);
         }
 

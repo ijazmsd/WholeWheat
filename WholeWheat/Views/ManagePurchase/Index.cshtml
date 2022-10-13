@@ -1,0 +1,94 @@
+﻿@model WholeWheatRepository.Models.DropDowns
+@{
+    Layout = "~/Views/shared/_Layout.cshtml";
+}
+
+<!-- Page Content -->
+<div class="container">
+    <div id="DeliveryBoyDetail_PartialView"></div>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-add btn-lg" data-toggle="modal" data-target="#AddDeliveryBoy">
+        Add Purchase
+    </button>
+</div>
+<!-- /.container -->
+<!-- Modal -->
+<div class="modal fade" id="AddDeliveryBoy" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Add Purchase</h4>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" class="form-control" id="txtPurchaseId" value="0">
+                <div class="row">
+                    <div class="col-md-4">
+
+                        <div class="form-group">
+                            <label>Select Product</label>
+                            @Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "MenuID", "MenuName"), "Select Product", new { @class = "form-control" })
+                            @*@Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "ProductId", "ProductName"), "Select Product", new { @class = "form-control" })*@
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Select Product</label>
+                            @Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "MenuID", "MenuName"), "Select Product", new { @class = "form-control" })
+                            @*@Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "SubproductId", "SubProductName"), "Select Sub Product", new { @class = "form-control" })*@
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Select Product</label>
+                            @Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "MenuID", "MenuName"), "Select Product", new { @class = "form-control" })
+                            @*@Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "ProductId", "Name"), "Select Supplier", new { @class = "form-control" })*@
+                        </div>
+                    </div>
+                </div>
+                    <div class="form-group">
+                        <label for="DeliveryBoyCnic">Quantity</label>
+                        <input type="number" maxlength="50" name="Quantity" class="form-control" id="txtQuantity" placeholder="Quantity">
+                    </div>
+                    <div class="form-group">
+                        <label for="DeliveryBoyCnic">UnitCost</label>
+                        <input type="number" maxlength="50" name="UnitCost" class="form-control" id="txtUnitCost" placeholder="UnitCost">
+                    </div>
+                    <div class="form-group">
+                        <label for="DeliveryBoyCnic">Subtotal</label>
+                        <input type="number" maxlength="50" name="Subtotal" class="form-control" id="txtSubtotal" placeholder="Subtotal">
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Image</label>
+                        <input type="file" class="form-control file" id="file">
+                        <input type="hidden" class="form-control file" id="txtAttachmentimage">
+                    </div>
+                    <div class="form-group">
+                        <label for="DeliveryBoyDiscount">Description</label>
+                        <input type="text" name="Description" class="form-control" id="txtDescription" placeholder="Description">
+                    </div>
+                    <div class="form-group">
+                        <label for="DeliveryBoyDiscount">Address</label>
+                        <input type="text" name="Description" class="form-control" id="txtTotal" placeholder="Total">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Product</label>
+                        @Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "MenuID", "MenuName"), "Select Product", new { @class = "form-control" })
+                        @*@Html.DropDownList("ddlmenu", new SelectList(Model.GetMenu(), "ProductId", "Name"), "Select Supplier", new { @class = "form-control" })*@
+                    </div>
+                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-add" onclick="InsertUpdateDeliveryBoy();">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /.Modal -->
+<script src="~/CustomJS/ManageDeliveryBoy.js"></script>
+
+
+
+

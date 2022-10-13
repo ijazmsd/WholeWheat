@@ -16,7 +16,7 @@ namespace WholeWheatRepository.Repository
         {
             _connString = Connection.LiveConnectionString();
         }
-        public static Common InsertUpdateSubMenu(int SubMenuID, string SubMenuName, int Menuid, string Code, double Price, string Image, string Color,string Description, int StatusId)
+        public static Common InsertUpdateSubMenu(int SubMenuID, string SubMenuName, int Menuid, string Code, double Price, string Image, string Color,string Description, int StatusId,Decimal Quantity, Decimal Discount)
         {
             Common obj = null;
             try
@@ -34,6 +34,8 @@ namespace WholeWheatRepository.Repository
                     cmd.Parameters.AddWithValue("@pcolor", Color);
                     cmd.Parameters.AddWithValue("@pdescription", Description);
                     cmd.Parameters.AddWithValue("@status_id", StatusId);
+                    cmd.Parameters.AddWithValue("@pQuantity", Quantity);
+                    cmd.Parameters.AddWithValue("@pDiscount", Discount);
                     SqlParameter pkid = new SqlParameter("@pFlag", SqlDbType.Int, 100) { Direction = ParameterDirection.Output };
                     SqlParameter pDesc = new SqlParameter("@pFlag_Desc", SqlDbType.VarChar, 100) { Direction = ParameterDirection.Output };
                     cmd.Parameters.Add(pkid);

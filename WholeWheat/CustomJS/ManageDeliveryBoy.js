@@ -4,14 +4,15 @@
 }
 
 function InsertUpdateDeliveryBoy() {
-    var deliveryboyid = $('#txtDeliveryBoyId').val();
-    var deliveryboyname = $('#txtdeliveryboyname').val();
+    var supplierId = $('#txtsupplierId').val();
+    var name = $('#txtdeliveryboyname').val();
     var phone = $('#txtdeliveryboyphone').val();
     var email = $('#txtdeliveryboyemail').val();
     var cnic = $('#txtdeliveryboycnic').val();
     var description = $('#txtdeliveryboydescription').val();
     var address = $("#txtdeliveryboyaddress").val();
     var status = $('#ddlstatus').val();
+    var suppliertype = $("#Suppliertype").val();
     if ($('#txtdeliveryboyname').val() == "") {
         $.notify('Enter DeliveryBoy Name', { position: "top center", className: "warn" });
     }
@@ -35,16 +36,18 @@ function InsertUpdateDeliveryBoy() {
     }
     else {
         $.ajax({
-            url: "/ManageDeliveryBoy/AddDeliveryBoy",
+            url: "/ManageSupplier/AddSupplier",
             data: JSON.stringify({
-                DeliveryBoyID: deliveryboyid,
-                DeliveryBoyName: deliveryboyname,
+                SupplierId: supplierId,
+                Name: name,
                 Phone: phone,
                 Email: email,
                 Cnic: cnic,
                 Description: description,
                 Address: address,
-                StatusId: status
+                StatusId: status,
+                Suppliertype: suppliertype
+
             }),
             type: "POST",
             dataType: "json",
@@ -71,7 +74,7 @@ function InsertUpdateDeliveryBoy() {
 function DeliveryBoyDetail_PartialView() {
     var Status = 0;
     $.ajax({
-        url: "/ManageDeliveryBoy/DeliveryBoyDetail_PartialView",
+        url: "/ManageSupplier/DeliveryBoyDetail_PartialView",
         data: JSON.stringify({
             StatusID: Status
         }),
@@ -80,11 +83,28 @@ function DeliveryBoyDetail_PartialView() {
         contentType: 'application/json; charset=utf-8'
     }).done(function (data) {
         $('#DeliveryBoyDetail_PartialView').html(data);
-        });
+    });
     $(document).ajaxStop(function () {
         $('#loading-image').hide();
     });
 }
+//function DeliveryBoyDetail_PartialView() {
+//    var Status = 0;
+//    $.ajax({
+//        url: "/ManageDeliveryBoy/DeliveryBoyDetail_PartialView",
+//        data: JSON.stringify({
+//            StatusID: Status
+//        }),
+//        type: "POST",
+//        dataType: "html",
+//        contentType: 'application/json; charset=utf-8'
+//    }).done(function (data) {
+//        $('#DeliveryBoyDetail_PartialView').html(data);
+//        });
+//    $(document).ajaxStop(function () {
+//        $('#loading-image').hide();
+//    });
+//}
 
 $(document).on('click', '.EditDeliveryBoy', function (event) {
     ClearFeilds();

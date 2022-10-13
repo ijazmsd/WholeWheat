@@ -55,8 +55,8 @@ namespace WholeWheatRepository.Repository
                             sale.CustomerDescription = Convert.ToString(reader["CustomerDescription"]);
                             sale.CustomerAddress = Convert.ToString(reader["CustomerAddress"]);
                             sale.CustomerPhone = Convert.ToString(reader["CustomerPhone"]);
-                            sale.DeliveryBoyName = Convert.ToString(reader["DeliveryBoyName"]);
-                            sale.DeliveryBoyID = Convert.ToInt32(reader["DeliveryBoyID"]);
+                            //sale.DeliveryBoyName = Convert.ToString(reader["DeliveryBoyName"]);
+                            //sale.DeliveryBoyID = Convert.ToInt32(reader["DeliveryBoyID"]);
                             sale.OrderStatusID = Convert.ToInt32(reader["OrderStatusID"]);
                             sale.OrderStatus = Convert.ToString(reader["Order Status"]);
                             sale.SaleStatusID = Convert.ToInt32(reader["SaleStatusID"]);

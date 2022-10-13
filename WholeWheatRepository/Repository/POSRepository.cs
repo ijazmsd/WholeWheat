@@ -145,7 +145,7 @@ namespace WholeWheatRepository.Repository
             {
                 using (var conn = new SqlConnection(_connString))
                 {
-                    SqlCommand cmd = new SqlCommand("proc_pending_sale_select", conn);
+                    SqlCommand cmd = new SqlCommand("Sp_AllSaleDetail", conn);
                     cmd.CommandType = CommandType.StoredProcedure;
                     SqlDataReader reader = null;
                     conn.Open();

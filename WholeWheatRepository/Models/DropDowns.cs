@@ -9,9 +9,14 @@ namespace WholeWheatRepository.Models
 {
     public class DropDowns
     {
+        
         public List<ManageMenu> GetMenu()
         {
             return MenuRepository.GetMenu(0);
+        }
+        public List<ManageSupplier> GetSupplier()
+        {
+            return SupplierRepository.GetSupplier(0);
         }
         public List<ManageCustomer> GetCustomer()
         {
